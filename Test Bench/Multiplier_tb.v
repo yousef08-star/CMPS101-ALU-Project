@@ -8,6 +8,7 @@ module Multiplier_tb;
 
     integer i, j;
     integer errors;
+    integer tests;
 
     reg signed [7:0] expected;
 
@@ -21,6 +22,7 @@ module Multiplier_tb;
     initial begin
 
         errors = 0;
+        tests = 0;
 
         // Test every possible combination
         for (i = -8; i <= 7; i = i + 1) begin
@@ -33,6 +35,7 @@ module Multiplier_tb;
                 #10;
 
                 expected = i * j;
+                tests = tests + 1;
 
                 if (Y !== expected) begin
                     $display("FAIL: %0d * %0d = %0d, expected %0d",
@@ -43,13 +46,20 @@ module Multiplier_tb;
             end
         end
 
+        // Final test report
+        $display("--------------------------------");
+        $display("Total tests: %0d", tests);
+
         if (errors == 0)
-            $display("SUCCESS: All 256 tests passed!");
+            $display("SUCCESS: All %0d tests passed!", tests);
         else
             $display("FAILED: %0d errors found.", errors);
 
-     
+        $display("--------------------------------");
+
+        $finish;
 
     end
 
 endmodule
+
