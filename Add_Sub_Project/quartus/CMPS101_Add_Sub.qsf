@@ -1,0 +1,17 @@
+set_global_assignment -name FAMILY "Cyclone V"
+# Quartus project settings starter.
+# Select the exact FPGA device used by your lab board in Assignments > Device.
+# No device/family is hard-coded because the board model was not provided.
+
+set_global_assignment -name TOP_LEVEL_ENTITY add_sub_unit
+set_global_assignment -name VERILOG_FILE ../rtl/add_sub.v
+set_global_assignment -name VERILOG_FILE ../rtl/add_sub_unit.v
+
+# Add pin assignments only after confirming the exact board and pinout.
+
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
+set_global_assignment -name DEVICE 5CGXFC7C7F23C8
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
