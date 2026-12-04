@@ -1,0 +1,26 @@
+
+# Quartus generated files
+db/
+incremental_db/
+output_files/
+greybox_tmp/
+*.rpt
+*.summary
+*.pin
+*.sof
+*.pof
+*.jic
+*.map
+*.fit
+*.sta
+*.sld
+*.bak
+
+# ModelSim / Questa generated files
+work/
+transcript
+vsim.wlf
+*.vo
+*.sft
+*.mti
+
